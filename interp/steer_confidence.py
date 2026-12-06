@@ -224,7 +224,7 @@ def main() -> None:
                   f"(direction from {dir_d.name})")
     mu = float((Xc @ w_hat).mean())
     mu_r = float((Xc @ r_hat).mean())
-    # Magnitude-matched random control for AMPLIFY mode (Codex review 2026-07-15, finding 3):
+    # Magnitude-matched random control for AMPLIFY mode (added after a code review):
     # amplify perturbs by (g-1)*|proj-mu|, and the correctness direction has a larger projection
     # spread than a random one, so an unscaled random control gets smaller nudges. Scale the
     # random perturbation by sigma_w/sigma_r so the per-record perturbation magnitudes match in

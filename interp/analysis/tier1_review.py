@@ -28,7 +28,7 @@ Per model (within model only — hidden dims differ across models):
 Caches per-cell layer slices to <cell>/tier1_cache.npz (delete to rebuild). Saves
 interp/activations/tier1_review.json.
 
-    interp/.venv/bin/python interp/analysis/tier1_review.py [--cells mtx_gemma4_math ...]
+    python interp/analysis/tier1_review.py [--cells mtx_gemma4_math ...]
 """
 from __future__ import annotations
 

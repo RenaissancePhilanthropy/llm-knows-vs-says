@@ -6,7 +6,7 @@ and pure noise at layer 0, writes it in capture.py's on-disk format, then checks
 run_probe recovers it: high accuracy at the planted layer, ~chance at the noise
 layer. This exercises load -> label -> per-layer train end to end.
 
-    interp/.venv/bin/python interp/test_probe.py
+    python interp/test_probe.py
 """
 from __future__ import annotations
 

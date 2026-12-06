@@ -2,7 +2,7 @@
 Offline tests for ground-truth geometry extraction — no model/GPU, runs the real
 geometry pipeline (sympy) on hand-built and catalog constructions.
 
-    interp/.venv/bin/python interp/test_geometry_labels.py
+    python interp/test_geometry_labels.py
 """
 from __future__ import annotations
 

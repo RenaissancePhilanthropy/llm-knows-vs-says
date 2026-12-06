@@ -10,11 +10,11 @@ answers — biasing every confidence/calibration statistic.
 
 Because the residual-stream npz files don't depend on the label, we re-grade
 entirely offline from the stored `extracted` vs `gold` fields — no GPU, no
-re-capture. Run this in a venv that has math_verify (interp/.venv). Backs up the
+re-capture. Needs math-verify (in interp/requirements.txt). Backs up the
 original meta.jsonl -> meta.jsonl.orig once so the raw capture is never lost.
 
 Usage:
-    interp/.venv/bin/python interp/analysis/regrade_math.py interp/activations/mtx_*_math
+    python interp/analysis/regrade_math.py interp/activations/mtx_*_math
 """
 import argparse
 import json

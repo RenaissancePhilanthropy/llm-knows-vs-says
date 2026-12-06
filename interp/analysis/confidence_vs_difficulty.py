@@ -24,7 +24,7 @@ class = "ok".
                      was only riding difficulty.
   sign test          # mixed-outcome prompts where mean P(ok|pass) > mean P(ok|fail).
 
-    interp/.venv/bin/python interp/analysis/confidence_vs_difficulty.py \
+    python interp/analysis/confidence_vs_difficulty.py \
         --act-dir interp/activations/big30
 """
 from __future__ import annotations

@@ -257,7 +257,7 @@ def main() -> None:
         # Release this iteration's device tensors and reclaim the MPS pool.
         # Without this the allocator accumulates KV-cache/activation buffers
         # across prompts and eventually OOMs mid-prefill (esp. 7B + long
-        # few-shot prompts) even when physical RAM is free. See PLAN.md risks.
+        # few-shot prompts) even when physical RAM is free.
         del out, inputs
         if args.device == "mps":
             torch.mps.empty_cache()

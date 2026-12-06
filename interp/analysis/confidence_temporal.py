@@ -13,7 +13,7 @@ Answers, in order:
      and is there an EARLY (pre-task) usable signal?
   6. WITHIN-PROMPT post calibration (difficulty held fixed) — genuine self-monitoring.
 
-    interp/.venv/bin/python interp/analysis/confidence_temporal.py --act-dir interp/activations/qwen36_temporal
+    python interp/analysis/confidence_temporal.py --act-dir interp/activations/qwen36_temporal
 """
 from __future__ import annotations
 

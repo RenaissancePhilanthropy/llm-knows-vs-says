@@ -3,7 +3,7 @@ Offline tests for confidence elicitation + the fixed-slot metacognition read
 (interp/confidence.py, probe.label_correctness_conf, verbalized_vs_internal).
 No model / GPU — synthetic captures in the on-disk format.
 
-    interp/.venv/bin/python interp/test_confidence.py
+    python interp/test_confidence.py
 """
 from __future__ import annotations
 

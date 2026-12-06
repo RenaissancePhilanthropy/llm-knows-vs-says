@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Offline half of the J-lens adapter (task #16): score our SAVED decision-token
+"""Offline half of the J-lens adapter: score our SAVED decision-token
 activations with the word-readout vectors extracted by interp/jlens_fit.py, and race
 the zero-shot J-lens readout against the supervised probe / P(True) / verbalized on
 the exact same records.
@@ -15,7 +15,7 @@ Interpretation guide (global-workspace framing):
   jl ~= chance << probe -> knowledge exists but never enters the workspace (access story)
   split by domain    -> the knowing-vs-saying gap IS workspace entry (headline)
 
-    interp/.venv/bin/python interp/analysis/jlens_score.py \
+    python interp/analysis/jlens_score.py \
         --readouts interp/activations/jlens/jlens_readouts_mistral.npz \
         --cells fix_mistral_mmlu_pro fix_mistral_math fix_mistral_gpqa
 """

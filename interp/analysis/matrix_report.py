@@ -17,7 +17,7 @@ no re-probe needed) and reports, for the POST and clean-PRE (no-elicitation) sit
 If internal (band / fixed@0.7) still clears verbalized, the "internal >> verbalized"
 headline is robust to the layer-selection concern. Offline; reads only JSON.
 
-    interp/.venv/bin/python interp/analysis/matrix_report.py
+    python interp/analysis/matrix_report.py
 """
 from __future__ import annotations
 

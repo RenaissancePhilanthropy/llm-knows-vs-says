@@ -7,7 +7,7 @@ both identically. The task (load / prompt / grade) is pulled from
 interp.tasks_qa.QA_TASKS[--task]; everything else (confidence turns, residual-stream
 reads, resumability) is shared. Arch-agnostic + VLM-aware via load_model.
 
-    interp/.venv/bin/python interp/capture_qa.py --task medqa --device cuda \
+    python interp/capture_qa.py --task medqa --device cuda \
         --model Qwen/Qwen3.6-27B --n 250 --samples 2 --no-think \
         --out-dir interp/activations/qwen36_medqa
 """

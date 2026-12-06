@@ -11,8 +11,8 @@ within-question) once, caches to interp/activations/plot_cache.json, then render
   fig5_layer_curve.png             decodability vs depth (chance at layer 0 -> mid/late peak)
   fig6_pre_vs_post.png             PRE (no-elicitation, bug-free) vs POST layer curves, per model
 
-    interp/.venv/bin/python interp/analysis/make_plots.py            # uses cache if present
-    interp/.venv/bin/python interp/analysis/make_plots.py --recompute
+    python interp/analysis/make_plots.py            # uses cache if present
+    python interp/analysis/make_plots.py --recompute
 """
 from __future__ import annotations
 import argparse, json, pathlib, re, sys, warnings

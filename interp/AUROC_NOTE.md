@@ -1,7 +1,5 @@
 # How AUROC is calculated (detailed note)
 
-*Reviewed by Codex — tie handling corrected (see notes inline).*
-
 Context: for each **cell** (one model × one benchmark), every attempt *i* gets a real-valued
 **score** `s_i` from a readout (the verbalized confidence number, the probe's output, the lens
 projection `r·h`, …) and a ground-truth **label** `y_i ∈ {0,1}` from the external grader

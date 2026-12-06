@@ -20,7 +20,7 @@ captured too, at content-neutral "Confidence:" decision tokens:
 
 Arch-agnostic (uses output_hidden_states); works on Qwen3.6 (hybrid), GLM, Qwen2.5.
 Run on a GPU box:
-    interp/.venv/bin/python interp/capture_temporal.py --device cuda \
+    python interp/capture_temporal.py --device cuda \
         --model Qwen/Qwen3.6-27B --n 200 --samples 2 --no-think \
         --out-dir interp/activations/qwen36_temporal
 """

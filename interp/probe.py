@@ -8,7 +8,7 @@ residual stream. Prints a decodability-vs-layer curve and saves it as JSON.
 
 No model / GPU needed — pure sklearn over saved float16 arrays.
 
-    interp/.venv/bin/python interp/probe.py --act-dir interp/activations/tier1 \
+    python interp/probe.py --act-dir interp/activations/tier1 \
         --labeler relation
 
 Labelers (extend `LABELERS`):
@@ -59,7 +59,7 @@ def label_relation(rec: dict) -> dict[int, str]:
     CAVEAT: this decodes the CURRENT token's identity, which late layers encode
     near-trivially (it is what the unembedding reads out). A rising curve here is
     a plumbing sanity check, NOT a spatial-representation result. The real targets
-    decode properties that are NOT the current token — see METHODOLOGY.md.
+    decode properties that are NOT the current token.
     """
     out: dict[int, str] = {}
     for i, tok in enumerate(rec["tokens"]):

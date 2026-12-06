@@ -6,8 +6,8 @@ Qwen2.5, reusing the cached Qwen tokenizer) and checks that capture_activations
 returns correctly-shaped, position-aligned residual-stream activations. This
 verifies the mechanics before any GPU time is spent.
 
-    interp/.venv/bin/python interp/test_capture.py
-    interp/.venv/bin/python -m pytest interp/test_capture.py
+    python interp/test_capture.py
+    python -m pytest interp/test_capture.py
 """
 from __future__ import annotations
 

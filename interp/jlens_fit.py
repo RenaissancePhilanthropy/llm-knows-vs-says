@@ -1,6 +1,6 @@
 """
 Fit Anthropic's Jacobian lens on one of our models and extract WORD-READOUT VECTORS
-for the metacognition study (task #16). Box-side half of the J-lens adapter; the
+for the metacognition study. Box-side half of the J-lens adapter; the
 offline half is interp/analysis/jlens_score.py.
 
 The lens (github.com/anthropics/jacobian-lens, Apache-2.0):

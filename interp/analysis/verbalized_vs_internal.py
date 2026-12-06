@@ -14,7 +14,7 @@ verbalized calibration (mean stated confidence for pass vs fail + a reliability
 table). For the difficulty/surface-controlled view at the confidence slot, run
   confidence_vs_difficulty.py --act-dir <dir> --read conf
 
-    interp/.venv/bin/python interp/analysis/verbalized_vs_internal.py \
+    python interp/analysis/verbalized_vs_internal.py \
         --act-dir interp/activations/conf7b
 """
 from __future__ import annotations
