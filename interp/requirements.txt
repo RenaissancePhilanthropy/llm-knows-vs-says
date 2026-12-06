@@ -1,0 +1,27 @@
+# pip install -r interp/requirements.txt
+#
+# Capture and erase runs need a CUDA GPU with room for the model in bf16.
+# The probe analyses, the tests and the poster charts run on CPU.
+
+# model loading, capture, steering
+torch
+transformers
+accelerate
+einops
+tqdm
+pyyaml             # geometry prompts (GeoGenBench benchmark YAML)
+
+# tasks and grading
+datasets           # MMLU-Pro, MATH-500, GPQA-Diamond via interp/tasks_qa.py
+math-verify        # MATH grading (symbolic equivalence)
+sympy>=1.14.0      # geometry grader (with the GeoGenBench repo, see README)
+pydantic>=2
+
+# probes and analysis
+numpy
+scikit-learn
+pandas
+matplotlib         # poster/make_charts.py, interp/analysis/make_plots.py
+
+# tests
+pytest

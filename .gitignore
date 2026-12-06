@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# activation captures are gigabytes per cell; keep them out of git
+interp/activations/*
+!interp/activations/jlens/
+*.pt
+*.pth
+*.safetensors
+tier1_cache.npz
