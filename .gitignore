@@ -1,0 +1,7 @@
+.venv/
+.hf/
+.sync/
+runs/
+__pycache__/
+.qconf-hf/
+runs_light.tar.gz*
