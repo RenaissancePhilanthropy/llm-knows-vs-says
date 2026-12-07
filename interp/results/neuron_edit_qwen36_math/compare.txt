@@ -1,0 +1,8 @@
+baseline baseline.jsonl: 96/102 correct
+condition                       n   base   edit  fixed  broken  changed       p
+toward_right a=16             102     96     95      1       2       95   1.000
+toward_right a=8              102     96     95      0       1       87   1.000
+toward_wrong a=16             102     96     93      0       3       92   0.250
+toward_wrong a=8              102     96     96      1       1       79   1.000
+random a=16                   102     96     95      1       2       84   1.000
+random a=8                    102     96     95      0       1       78   1.000

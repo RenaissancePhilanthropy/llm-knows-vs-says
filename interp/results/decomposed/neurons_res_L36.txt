@@ -1,0 +1,74 @@
+Loading post_dtoken from interp/activations/fix_mistral_math, layer 36
+Loaded 750 attempts
+
+--- Within-question gap (top 50) ---
+Mixed questions: 48, d_model: 5120
+  1. neuron  1523  gap = +0.8072
+  2. neuron  1809  gap = +0.7343
+  3. neuron   120  gap = -0.7157
+  4. neuron  1428  gap = +0.7156
+  5. neuron  3119  gap = +0.7042
+  6. neuron  1857  gap = +0.7039
+  7. neuron  4327  gap = -0.7039
+  8. neuron  3417  gap = -0.7024
+  9. neuron  4851  gap = -0.7003
+  10. neuron   635  gap = -0.6980
+  11. neuron  3127  gap = -0.6974
+  12. neuron  1196  gap = -0.6970
+  13. neuron  5099  gap = +0.6925
+  14. neuron   722  gap = +0.6918
+  15. neuron  5027  gap = -0.6894
+  16. neuron  1303  gap = +0.6889
+  17. neuron   186  gap = +0.6881
+  18. neuron  4052  gap = +0.6864
+  19. neuron   589  gap = -0.6845
+  20. neuron  1211  gap = +0.6806
+
+--- Between-question correlation (top 50) ---
+  1. neuron   774  corr = -0.5855
+  2. neuron   210  corr = -0.5795
+  3. neuron  4867  corr = -0.5716
+  4. neuron  3452  corr = -0.5682
+  5. neuron  4448  corr = +0.5670
+  6. neuron  4406  corr = +0.5615
+  7. neuron  3277  corr = +0.5608
+  8. neuron   318  corr = +0.5599
+  9. neuron  2100  corr = -0.5591
+  10. neuron   414  corr = -0.5580
+  11. neuron  2433  corr = +0.5573
+  12. neuron  2158  corr = -0.5571
+  13. neuron   139  corr = -0.5570
+  14. neuron   600  corr = +0.5560
+  15. neuron   699  corr = +0.5549
+  16. neuron  3756  corr = +0.5547
+  17. neuron  4663  corr = -0.5545
+  18. neuron  1344  corr = +0.5543
+  19. neuron  3963  corr = +0.5528
+  20. neuron  4672  corr = -0.5515
+
+--- Per-attempt candidates: top within-Q with |between corr| < 0.994 (50 of top 50) ---
+  1. neuron  1523  gap = +0.8072  between = +0.483
+  2. neuron  1809  gap = +0.7343  between = +0.441
+  3. neuron   120  gap = -0.7157  between = -0.410
+  4. neuron  1428  gap = +0.7156  between = +0.539
+  5. neuron  3119  gap = +0.7042  between = +0.409
+  6. neuron  1857  gap = +0.7039  between = +0.444
+  7. neuron  4327  gap = -0.7039  between = -0.476
+  8. neuron  3417  gap = -0.7024  between = -0.473
+  9. neuron  4851  gap = -0.7003  between = -0.467
+  10. neuron   635  gap = -0.6980  between = -0.526
+  11. neuron  3127  gap = -0.6974  between = -0.453
+  12. neuron  1196  gap = -0.6970  between = -0.546
+  13. neuron  5099  gap = +0.6925  between = +0.506
+  14. neuron   722  gap = +0.6918  between = +0.480
+  15. neuron  5027  gap = -0.6894  between = -0.457
+  16. neuron  1303  gap = +0.6889  between = +0.521
+  17. neuron   186  gap = +0.6881  between = +0.536
+  18. neuron  4052  gap = +0.6864  between = +0.503
+  19. neuron   589  gap = -0.6845  between = -0.454
+  20. neuron  1211  gap = +0.6806  between = +0.519
+Top-10 overlap: 0/10 (0%, chance = 0.2%)
+Top-20 overlap: 0/20 (0%, chance = 0.4%)
+Top-50 overlap: 1/50 (2%, chance = 1.0%)
+
+Saved to interp/results/decomposed/neurons_res_L36.npz

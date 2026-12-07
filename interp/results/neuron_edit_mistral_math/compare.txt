@@ -1,0 +1,18 @@
+baseline baseline.jsonl: 108/150 correct
+condition                       n   base   edit  fixed  broken  changed       p
+toward_right a=16             150    108    102      1       7      121   0.070
+toward_right a=8              150    108    104      2       6       89   0.289
+toward_wrong a=16             150    108    109      5       4      119   1.000
+random a=8                    150    108    102      2       8      101   0.109
+random a=16                   150    108    107      4       5       83   1.000
+random a=32                   150    108    104      5       9      115   0.424
+random a=8                    150    108    109      3       2       57   1.000
+toward_right a=8              150    108    104      3       7      113   0.344
+toward_right a=16             150    108    108      3       3       78   1.000
+toward_right a=32             150    108    104      5       9      117   0.424
+toward_right a=8              150    108    110      4       2       58   0.688
+toward_right a=16             150    108    103      3       8      104   0.227
+toward_wrong a=8              150    108    103      2       7      111   0.180
+toward_wrong a=16             150    108    110      4       2       78   0.688
+toward_wrong a=32             150    108    108      5       5      111   1.000
+toward_wrong a=8              150    108    107      2       3       55   1.000
