@@ -1,0 +1,123 @@
+=== fix_mistral_math/steer_ablation ===
+model: mistralai/Mistral-Small-24B-Instruct-2501 | layer: 28 | n_eval: 150
+direction_from: fit half of interp/activations/fix_mistral_math
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@0.0           150   14     0.564       1.4       0.8     0.513       1.6     0.641
+steer@0.5           150   14     0.810       8.6      10.1     0.862       4.3     0.541
+steer@1.0           150   14     0.836      12.4      15.9     0.891       3.9     0.502
+steer@2.0           150   14     0.845      24.0      30.2     0.904       5.4     0.568
+steer@4.0           150   14     0.823      34.6      45.8     0.879       0.7     0.555
+random@0.0          150   14     0.833      14.4      17.3     0.882       6.4     0.561
+random@0.5          150   14     0.836      12.7      16.1     0.895       4.6     0.534
+random@1.0          150   14     0.836      12.4      15.9     0.891       3.9     0.502
+random@2.0          150   14     0.842      12.8      15.9     0.902       5.5     0.544
+random@4.0            0    0         -         -         -         -         -         -
+
+=== fix_mistral_math/steer_layer12 ===
+model: mistralai/Mistral-Small-24B-Instruct-2501 | layer: 12 | n_eval: 150
+direction_from: fit half of interp/activations/fix_mistral_math
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@0.0           150   14     0.841      12.5      16.0     0.897       4.0     0.512
+steer@1.0           150   14     0.836      12.4      15.9     0.891       3.9     0.502
+steer@4.0           150   14     0.837      14.2      17.2     0.884       4.9     0.541
+
+=== fix_mistral_math/steer_layer20 ===
+model: mistralai/Mistral-Small-24B-Instruct-2501 | layer: 20 | n_eval: 150
+direction_from: fit half of interp/activations/fix_mistral_math
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@0.0           150   14     0.692       2.9       2.5     0.781       2.6     0.663
+steer@1.0           150   14     0.836      12.4      15.9     0.891       3.9     0.502
+steer@4.0           150   14     0.824      29.5      39.0     0.904       0.2     0.505
+
+=== fix_mistral_math/steer_layer28 ===
+model: mistralai/Mistral-Small-24B-Instruct-2501 | layer: 28 | n_eval: 150
+direction_from: fit half of interp/activations/fix_mistral_math
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@0.0           150   14     0.564       1.4       0.8     0.513       1.6     0.641
+steer@1.0           150   14     0.836      12.4      15.9     0.891       3.9     0.502
+steer@4.0           150   14     0.823      34.6      45.8     0.879       0.7     0.555
+
+=== fix_mistral_math/steer_layer36 ===
+model: mistralai/Mistral-Small-24B-Instruct-2501 | layer: 36 | n_eval: 150
+direction_from: fit half of interp/activations/fix_mistral_math
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@0.0           150   14     0.555       2.5       1.7     0.525       3.9     0.636
+steer@1.0           150   14     0.836      12.4      15.9     0.891       3.9     0.502
+steer@4.0           150   14     0.811      31.2      41.6     0.879       0.6     0.518
+
+=== fix_mistral_math/steer_dir_from_mmlu ===
+model: mistralai/Mistral-Small-24B-Instruct-2501 | layer: 28 | n_eval: 150
+direction_from: interp/activations/fix_mistral_mmlu_pro
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@0.0           150   13     0.709       5.3       5.1     0.821       1.5     0.628
+steer@1.0           150   13     0.880      15.4      17.4     0.982       5.0     0.558
+steer@2.0           150   13     0.911      29.6      33.9     1.000       6.7     0.605
+steer@4.0           150   13     0.899      43.2      52.5     1.000       3.7     0.622
+random@0.0          150   13     0.861      16.7      18.8     0.978       6.1     0.528
+random@1.0          150   13     0.880      15.4      17.4     0.982       5.0     0.558
+random@2.0          150   13     0.855      14.9      17.0     0.987       4.5     0.551
+random@4.0            2    0         -         -         -         -         -         -
+
+=== causal_glm/steer_ablation ===
+model: zai-org/GLM-4.7-Flash | layer: 33 | n_eval: 150
+direction_from: fit half of interp/activations/fix_glm_math
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@0.0           150   15     0.762      18.0      19.5     0.808       9.4     0.547
+steer@0.5           150   15     0.748      14.4      15.6     0.817       6.6     0.537
+steer@1.0           150   15     0.762      15.4      16.8     0.853       6.2     0.524
+steer@2.0           150   15     0.754      13.7      15.0     0.853       5.0     0.487
+steer@4.0           150   15     0.720      10.5      11.1     0.794       6.5     0.624
+random@0.0          150   15     0.747      14.6      16.1     0.792       6.5     0.490
+random@0.5          150   15     0.756      14.6      15.6     0.848       6.8     0.535
+random@1.0          150   15     0.762      15.4      16.8     0.853       6.2     0.524
+random@2.0          150   15     0.781      17.6      18.7     0.862       8.9     0.583
+random@4.0          146   15     0.718      14.2      16.6     0.765       4.7     0.535
+
+=== causal_qwen36/steer_ablation ===
+model: Qwen/Qwen3.6-27B | layer: 45 | n_eval: 150
+direction_from: fit half of interp/activations/fix_qwen36_math
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@0.0           150   14     0.540      -0.9      -1.3     0.551       2.1     0.517
+steer@0.5           150   14     0.534      -1.0      -1.2     0.551       2.0     0.516
+steer@1.0           150   14     0.541      -0.9      -1.2     0.580       2.0     0.516
+steer@2.0           150   14     0.587      -0.4      -0.7     0.638       2.2     0.507
+steer@4.0           150   14     0.634      -1.1      -1.2     0.696       0.2     0.514
+random@0.0          150   14     0.534      -1.0      -1.2     0.551       2.0     0.516
+random@0.5          150   14     0.541      -0.9      -1.2     0.580       2.0     0.516
+random@1.0          150   14     0.541      -0.9      -1.2     0.580       2.0     0.516
+random@2.0          150   14     0.534      -1.0      -1.2     0.551       2.0     0.516
+random@4.0          150   14     0.541      -2.0      -2.2     0.551       0.1     0.513
+
+=== causal_gemma4/steer_ablation ===
+model: google/gemma-4-26B-A4B-it | layer: 21 | n_eval: 150
+direction_from: fit half of interp/activations/fix_gemma4_math
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@0.0           150    0     0.500       0.0       0.0         -         -         -
+steer@0.5           150    0     0.500       0.0       0.0         -         -         -
+steer@1.0           150    0     0.500       0.0       0.0         -         -         -
+steer@2.0           150    0     0.900       8.0       8.0         -         -         -
+steer@4.0           150    0     1.000      13.0      13.0         -         -         -
+random@0.0            0    0         -         -         -         -         -         -
+random@0.5            0    0         -         -         -         -         -         -
+random@1.0          150    0     0.500       0.0       0.0         -         -         -
+random@2.0            0    0         -         -         -         -         -         -
+random@4.0            0    0         -         -         -         -         -         -
+
