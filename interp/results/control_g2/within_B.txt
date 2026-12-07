@@ -1,0 +1,6 @@
+model: mistralai/Mistral-Small-24B-Instruct-2501 | layer: 28 | n_eval: 375
+direction_from: fit half of interp/activations/fix_mistral_math
+
+condition             n  mix  pool_AUC  pool_gap  betw_gap  betw_AUC  with_gap  with_AUC
+----------------------------------------------------------------------------------------------------
+steer@2.0           375   21     0.803      19.6      20.5         -       6.3     0.626

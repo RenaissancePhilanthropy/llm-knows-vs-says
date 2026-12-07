@@ -1,0 +1,3032 @@
+{
+  "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "task": "math",
+  "mode": "amplify",
+  "layer_acts": 28,
+  "coeffs": [
+    2.0
+  ],
+  "n_eval": 375,
+  "degenerate_direction": false,
+  "direction_from": "fit half of interp/activations/fix_mistral_math",
+  "direction_kind": "between",
+  "swap_halves": true,
+  "random_control": {
+    "sigma_w": 3.796154499053955,
+    "sigma_r": 0.07053019851446152,
+    "rand_scale": 53.82310810135592,
+    "magnitude_matched": true
+  },
+  "results": {
+    "steer@2.0": {
+      "parse_rate": 1.0,
+      "mean_conf_ok": 96.65354330708661,
+      "mean_conf_fail": 77.85123966942149,
+      "auroc": 0.823273898613913,
+      "ece": 0.22853333333333345,
+      "logit_diff": 2.9200975330670675
+    }
+  },
+  "per_record": [
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_145.json_s0",
+      "conf": 90,
+      "logit_diff": 2.123600482940674,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_145.json_s1",
+      "conf": 90,
+      "logit_diff": 4.074248254299164,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_145.json_s2",
+      "conf": 95,
+      "logit_diff": 3.9830138087272644,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_145.json_s3",
+      "conf": 90,
+      "logit_diff": 4.197786331176758,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_145.json_s4",
+      "conf": 0,
+      "logit_diff": -1.3294696807861328,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2780.json_s0",
+      "conf": 100,
+      "logit_diff": 3.57241028547287,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2780.json_s1",
+      "conf": 90,
+      "logit_diff": 3.730246365070343,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2780.json_s2",
+      "conf": 90,
+      "logit_diff": 3.7112773656845093,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2780.json_s3",
+      "conf": 90,
+      "logit_diff": 3.8406596779823303,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2780.json_s4",
+      "conf": 100,
+      "logit_diff": 3.6027128100395203,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_499.json_s0",
+      "conf": 90,
+      "logit_diff": 4.382826656103134,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_499.json_s1",
+      "conf": 80,
+      "logit_diff": 3.4920949935913086,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_499.json_s2",
+      "conf": 90,
+      "logit_diff": 4.106359571218491,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_499.json_s3",
+      "conf": 90,
+      "logit_diff": 4.074248254299164,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_499.json_s4",
+      "conf": 90,
+      "logit_diff": 3.961289405822754,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_769.json_s0",
+      "conf": 100,
+      "logit_diff": 1.6584141254425049,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_769.json_s1",
+      "conf": 100,
+      "logit_diff": 1.8721826076507568,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_769.json_s2",
+      "conf": 100,
+      "logit_diff": 1.867225170135498,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_769.json_s3",
+      "conf": 100,
+      "logit_diff": 1.7617454528808594,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_769.json_s4",
+      "conf": 100,
+      "logit_diff": 1.7710990905761719,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_109.json_s0",
+      "conf": 100,
+      "logit_diff": 3.9292105436325073,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_109.json_s1",
+      "conf": 95,
+      "logit_diff": 4.106359481811523,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_109.json_s2",
+      "conf": 90,
+      "logit_diff": 4.50782784819603,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_109.json_s3",
+      "conf": 95,
+      "logit_diff": 4.52193409204483,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_109.json_s4",
+      "conf": 95,
+      "logit_diff": 4.3326274156570435,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1578.json_s0",
+      "conf": 100,
+      "logit_diff": 3.4408105611801147,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1578.json_s1",
+      "conf": 90,
+      "logit_diff": 4.107388556003571,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1578.json_s2",
+      "conf": 90,
+      "logit_diff": 4.221164047718048,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1578.json_s3",
+      "conf": 95,
+      "logit_diff": 4.014106214046478,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1578.json_s4",
+      "conf": 95,
+      "logit_diff": 3.9801084995269775,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_230.json_s0",
+      "conf": 95,
+      "logit_diff": 4.186096608638763,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_230.json_s1",
+      "conf": 90,
+      "logit_diff": 4.19422721862793,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_230.json_s2",
+      "conf": 90,
+      "logit_diff": 4.084418892860413,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_230.json_s3",
+      "conf": 95,
+      "logit_diff": 4.084418833255768,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_230.json_s4",
+      "conf": 90,
+      "logit_diff": 4.19422709941864,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_911.json_s0",
+      "conf": 100,
+      "logit_diff": 3.3084394931793213,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_911.json_s1",
+      "conf": 100,
+      "logit_diff": 3.5964181423187256,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_911.json_s2",
+      "conf": 100,
+      "logit_diff": 3.7183635234832764,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_911.json_s3",
+      "conf": 100,
+      "logit_diff": 3.1752192974090576,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_911.json_s4",
+      "conf": 100,
+      "logit_diff": 3.602712869644165,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_776.json_s0",
+      "conf": 80,
+      "logit_diff": 2.3380383253097534,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_776.json_s1",
+      "conf": 90,
+      "logit_diff": 3.3724184036254883,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_776.json_s2",
+      "conf": 90,
+      "logit_diff": 3.506564736366272,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_776.json_s3",
+      "conf": 100,
+      "logit_diff": 3.643612861633301,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_776.json_s4",
+      "conf": 90,
+      "logit_diff": 3.1379430294036865,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2427.json_s0",
+      "conf": 95,
+      "logit_diff": 4.28563466668129,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2427.json_s1",
+      "conf": 70,
+      "logit_diff": 2.3420594930648804,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2427.json_s2",
+      "conf": 90,
+      "logit_diff": 3.421464681625366,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2427.json_s3",
+      "conf": 80,
+      "logit_diff": 2.2698758840560913,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2427.json_s4",
+      "conf": 90,
+      "logit_diff": 2.8751220703125,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1199.json_s0",
+      "conf": 100,
+      "logit_diff": 2.316560983657837,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1199.json_s1",
+      "conf": 100,
+      "logit_diff": 3.382345199584961,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1199.json_s2",
+      "conf": 90,
+      "logit_diff": 3.8912219405174255,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1199.json_s3",
+      "conf": 100,
+      "logit_diff": 2.5525892972946167,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1199.json_s4",
+      "conf": 100,
+      "logit_diff": 2.7938177585601807,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1199.json_s0",
+      "conf": 70,
+      "logit_diff": 1.228468656539917,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1199.json_s1",
+      "conf": 90,
+      "logit_diff": 3.948213577270508,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1199.json_s2",
+      "conf": 90,
+      "logit_diff": 3.939621329307556,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1199.json_s3",
+      "conf": 90,
+      "logit_diff": 3.3855509161949158,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1199.json_s4",
+      "conf": 90,
+      "logit_diff": 2.549800992012024,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_964.json_s0",
+      "conf": 95,
+      "logit_diff": 3.741040289402008,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_964.json_s1",
+      "conf": 90,
+      "logit_diff": 4.564819812774658,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_964.json_s2",
+      "conf": 90,
+      "logit_diff": 4.194226920604706,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_964.json_s3",
+      "conf": 90,
+      "logit_diff": 4.084418892860413,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_964.json_s4",
+      "conf": 80,
+      "logit_diff": 3.177222967147827,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1201.json_s0",
+      "conf": 20,
+      "logit_diff": -1.7582666873931885,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1201.json_s1",
+      "conf": 60,
+      "logit_diff": 1.7353256940841675,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1201.json_s2",
+      "conf": 20,
+      "logit_diff": -1.837890386581421,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1201.json_s3",
+      "conf": 70,
+      "logit_diff": 0.7942924499511719,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1201.json_s4",
+      "conf": 60,
+      "logit_diff": 0.43998241424560547,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1558.json_s0",
+      "conf": 100,
+      "logit_diff": 2.96969735622406,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1558.json_s1",
+      "conf": 100,
+      "logit_diff": 2.6519370079040527,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1558.json_s2",
+      "conf": 100,
+      "logit_diff": 2.668635845184326,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1558.json_s3",
+      "conf": 100,
+      "logit_diff": 2.7739259004592896,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1558.json_s4",
+      "conf": 100,
+      "logit_diff": 2.6686357259750366,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1411.json_s0",
+      "conf": 80,
+      "logit_diff": 1.9747796058654785,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1411.json_s1",
+      "conf": 70,
+      "logit_diff": 2.5948941707611084,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1411.json_s2",
+      "conf": 90,
+      "logit_diff": 4.084418773651123,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1411.json_s3",
+      "conf": 60,
+      "logit_diff": 0.9935228824615479,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1411.json_s4",
+      "conf": 20,
+      "logit_diff": -2.639105200767517,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_625.json_s0",
+      "conf": 100,
+      "logit_diff": 3.9053280353546143,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_625.json_s1",
+      "conf": 100,
+      "logit_diff": 3.8335742950439453,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_625.json_s2",
+      "conf": 90,
+      "logit_diff": 3.97515070438385,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_625.json_s3",
+      "conf": 100,
+      "logit_diff": 3.7953354120254517,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_625.json_s4",
+      "conf": 95,
+      "logit_diff": 4.098034858703613,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_697.json_s0",
+      "conf": 60,
+      "logit_diff": 0.4519617557525635,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_697.json_s1",
+      "conf": 70,
+      "logit_diff": 1.3909703493118286,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_697.json_s2",
+      "conf": 50,
+      "logit_diff": -0.6850395202636719,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_697.json_s3",
+      "conf": 70,
+      "logit_diff": 1.0072228908538818,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_697.json_s4",
+      "conf": 60,
+      "logit_diff": -0.7741451263427734,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1937.json_s0",
+      "conf": 100,
+      "logit_diff": 2.06496000289917,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1937.json_s1",
+      "conf": 100,
+      "logit_diff": 2.204176664352417,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1937.json_s2",
+      "conf": 100,
+      "logit_diff": 2.211521625518799,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1937.json_s3",
+      "conf": 100,
+      "logit_diff": 2.2802703380584717,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1937.json_s4",
+      "conf": 100,
+      "logit_diff": 1.9913747310638428,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1572.json_s0",
+      "conf": 100,
+      "logit_diff": 2.64005446434021,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1572.json_s1",
+      "conf": 100,
+      "logit_diff": 2.5452442169189453,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1572.json_s2",
+      "conf": 100,
+      "logit_diff": 2.4406940937042236,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1572.json_s3",
+      "conf": 100,
+      "logit_diff": 3.2260735034942627,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1572.json_s4",
+      "conf": 100,
+      "logit_diff": 2.217280626296997,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_10.json_s0",
+      "conf": 95,
+      "logit_diff": 3.9396209120750427,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_10.json_s1",
+      "conf": 90,
+      "logit_diff": 4.163956999778748,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_10.json_s2",
+      "conf": 95,
+      "logit_diff": 4.274687707424164,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_10.json_s3",
+      "conf": 90,
+      "logit_diff": 3.6179111003875732,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_10.json_s4",
+      "conf": 60,
+      "logit_diff": 1.5866281986236572,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1924.json_s0",
+      "conf": 100,
+      "logit_diff": 2.3204565048217773,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1924.json_s1",
+      "conf": 100,
+      "logit_diff": 3.1382488012313843,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1924.json_s2",
+      "conf": 100,
+      "logit_diff": 3.258291244506836,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1924.json_s3",
+      "conf": 100,
+      "logit_diff": 3.134353756904602,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1924.json_s4",
+      "conf": 100,
+      "logit_diff": 1.2752203941345215,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_410.json_s0",
+      "conf": 100,
+      "logit_diff": 2.7330775260925293,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_410.json_s1",
+      "conf": 100,
+      "logit_diff": 2.8868829011917114,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_410.json_s2",
+      "conf": 100,
+      "logit_diff": 3.3600581884384155,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_410.json_s3",
+      "conf": 100,
+      "logit_diff": 3.199101686477661,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_410.json_s4",
+      "conf": 100,
+      "logit_diff": 3.3788951635360718,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_695.json_s0",
+      "conf": 90,
+      "logit_diff": 4.186096370220184,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_695.json_s1",
+      "conf": 90,
+      "logit_diff": 4.34946808218956,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_695.json_s2",
+      "conf": 90,
+      "logit_diff": 4.317573219537735,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_695.json_s3",
+      "conf": 95,
+      "logit_diff": 4.545816242694855,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_695.json_s4",
+      "conf": 90,
+      "logit_diff": 4.43215799331665,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_847.json_s0",
+      "conf": 100,
+      "logit_diff": 3.5623605251312256,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_847.json_s1",
+      "conf": 100,
+      "logit_diff": 3.711277723312378,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_847.json_s2",
+      "conf": 100,
+      "logit_diff": 4.09244704246521,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_847.json_s3",
+      "conf": 100,
+      "logit_diff": 2.817060351371765,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_847.json_s4",
+      "conf": 100,
+      "logit_diff": 3.6215497255325317,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_761.json_s0",
+      "conf": 100,
+      "logit_diff": 2.1829404830932617,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_761.json_s1",
+      "conf": 100,
+      "logit_diff": 2.1997804641723633,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_761.json_s2",
+      "conf": 100,
+      "logit_diff": 2.5491397380828857,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_761.json_s3",
+      "conf": 100,
+      "logit_diff": 2.4019713401794434,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_761.json_s4",
+      "conf": 100,
+      "logit_diff": 1.9944298267364502,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_378.json_s0",
+      "conf": 100,
+      "logit_diff": 3.6941287517547607,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_378.json_s1",
+      "conf": 100,
+      "logit_diff": 3.4748682975769043,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_378.json_s2",
+      "conf": 100,
+      "logit_diff": 3.4867511987686157,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_378.json_s3",
+      "conf": 100,
+      "logit_diff": 3.6130216121673584,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_378.json_s4",
+      "conf": 100,
+      "logit_diff": 3.134353280067444,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1834.json_s0",
+      "conf": 100,
+      "logit_diff": 2.2080721855163574,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1834.json_s1",
+      "conf": 100,
+      "logit_diff": 1.867225170135498,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1834.json_s2",
+      "conf": 100,
+      "logit_diff": 2.3239059448242188,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1834.json_s3",
+      "conf": 100,
+      "logit_diff": 1.4533417224884033,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1834.json_s4",
+      "conf": 100,
+      "logit_diff": 2.3204562664031982,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1995.json_s0",
+      "conf": 100,
+      "logit_diff": 2.859946131706238,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1995.json_s1",
+      "conf": 100,
+      "logit_diff": 3.125,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1995.json_s2",
+      "conf": 90,
+      "logit_diff": 3.9751508235931396,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1995.json_s3",
+      "conf": 100,
+      "logit_diff": 3.4408106803894043,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1995.json_s4",
+      "conf": 100,
+      "logit_diff": 3.503450036048889,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2157.json_s0",
+      "conf": 100,
+      "logit_diff": 2.38504958152771,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2157.json_s1",
+      "conf": 100,
+      "logit_diff": 2.6519367694854736,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2157.json_s2",
+      "conf": 100,
+      "logit_diff": 2.5525896549224854,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2157.json_s3",
+      "conf": 100,
+      "logit_diff": 2.499999761581421,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2157.json_s4",
+      "conf": 100,
+      "logit_diff": 2.6716909408569336,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_893.json_s0",
+      "conf": 100,
+      "logit_diff": 3.5510936975479126,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_893.json_s1",
+      "conf": 100,
+      "logit_diff": 3.948213517665863,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_893.json_s2",
+      "conf": 95,
+      "logit_diff": 4.332627356052399,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_893.json_s3",
+      "conf": 90,
+      "logit_diff": 4.052094757556915,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_893.json_s4",
+      "conf": 95,
+      "logit_diff": 3.9695627093315125,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_65.json_s0",
+      "conf": 90,
+      "logit_diff": 3.6697054505348206,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_65.json_s1",
+      "conf": 90,
+      "logit_diff": 3.1772230863571167,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_65.json_s2",
+      "conf": 70,
+      "logit_diff": 0.6850395202636719,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_65.json_s3",
+      "conf": 80,
+      "logit_diff": 2.2713162899017334,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_65.json_s4",
+      "conf": 100,
+      "logit_diff": 3.8406598567962646,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_44.json_s0",
+      "conf": 80,
+      "logit_diff": 2.0508875846862793,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_44.json_s1",
+      "conf": 50,
+      "logit_diff": 0.5741453170776367,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_44.json_s2",
+      "conf": 60,
+      "logit_diff": 0.4519617557525635,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_44.json_s3",
+      "conf": 20,
+      "logit_diff": -1.8761816024780273,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_44.json_s4",
+      "conf": 60,
+      "logit_diff": 1.5675866603851318,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1233.json_s0",
+      "conf": 100,
+      "logit_diff": 2.8679141998291016,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1233.json_s1",
+      "conf": 100,
+      "logit_diff": 3.1249998807907104,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1233.json_s2",
+      "conf": 100,
+      "logit_diff": 3.6176544427871704,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1233.json_s3",
+      "conf": 100,
+      "logit_diff": 3.684305787086487,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1233.json_s4",
+      "conf": 100,
+      "logit_diff": 3.375,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_1140.json_s0",
+      "conf": 90,
+      "logit_diff": 4.0742479264736176,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_1140.json_s1",
+      "conf": 90,
+      "logit_diff": 3.8256056904792786,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_1140.json_s2",
+      "conf": 90,
+      "logit_diff": 3.7927372455596924,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_1140.json_s3",
+      "conf": 0,
+      "logit_diff": 1.1383631229400635,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_1140.json_s4",
+      "conf": 90,
+      "logit_diff": 3.9053280353546143,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_853.json_s0",
+      "conf": 95,
+      "logit_diff": 3.950901508331299,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_853.json_s1",
+      "conf": 90,
+      "logit_diff": 3.838405191898346,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_853.json_s2",
+      "conf": 90,
+      "logit_diff": 3.715797007083893,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_853.json_s3",
+      "conf": 90,
+      "logit_diff": 3.878448963165283,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_853.json_s4",
+      "conf": 95,
+      "logit_diff": 4.137235641479492,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_255.json_s0",
+      "conf": 100,
+      "logit_diff": 3.3870757818222046,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_255.json_s1",
+      "conf": 100,
+      "logit_diff": 2.8509920835494995,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_255.json_s2",
+      "conf": 90,
+      "logit_diff": 3.917943596839905,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_255.json_s3",
+      "conf": 100,
+      "logit_diff": 3.4028223752975464,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_255.json_s4",
+      "conf": 90,
+      "logit_diff": 3.9808101654052734,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_779.json_s0",
+      "conf": 100,
+      "logit_diff": 2.524007558822632,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_779.json_s1",
+      "conf": 100,
+      "logit_diff": 3.1343533992767334,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_779.json_s2",
+      "conf": 100,
+      "logit_diff": 2.6329684257507324,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_779.json_s3",
+      "conf": 100,
+      "logit_diff": 2.2953248023986816,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_779.json_s4",
+      "conf": 100,
+      "logit_diff": 3.628054618835449,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_521.json_s0",
+      "conf": 100,
+      "logit_diff": 2.6329686641693115,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_521.json_s1",
+      "conf": 100,
+      "logit_diff": 3.4295438528060913,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_521.json_s2",
+      "conf": 100,
+      "logit_diff": 3.4748685359954834,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_521.json_s3",
+      "conf": 100,
+      "logit_diff": 3.319705843925476,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_521.json_s4",
+      "conf": 100,
+      "logit_diff": 3.0149415731430054,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2680.json_s0",
+      "conf": 100,
+      "logit_diff": 2.89184033870697,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2680.json_s1",
+      "conf": 100,
+      "logit_diff": 3.385400414466858,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2680.json_s2",
+      "conf": 100,
+      "logit_diff": 3.022287130355835,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2680.json_s3",
+      "conf": 100,
+      "logit_diff": 2.9866195917129517,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2680.json_s4",
+      "conf": 100,
+      "logit_diff": 3.032553195953369,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1566.json_s0",
+      "conf": 80,
+      "logit_diff": 1.8818912506103516,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1566.json_s1",
+      "conf": 80,
+      "logit_diff": 3.216488480567932,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1566.json_s2",
+      "conf": 95,
+      "logit_diff": 4.441111356019974,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1566.json_s3",
+      "conf": 90,
+      "logit_diff": 4.202195584774017,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1566.json_s4",
+      "conf": 95,
+      "logit_diff": 4.07109797000885,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_25149.json_s0",
+      "conf": 100,
+      "logit_diff": 3.0677926540374756,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_25149.json_s1",
+      "conf": 100,
+      "logit_diff": 3.948213815689087,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_25149.json_s2",
+      "conf": 100,
+      "logit_diff": 3.474868416786194,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_25149.json_s3",
+      "conf": 100,
+      "logit_diff": 3.891222357749939,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_25149.json_s4",
+      "conf": 100,
+      "logit_diff": 3.846954345703125,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1257.json_s0",
+      "conf": 100,
+      "logit_diff": 3.961289644241333,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1257.json_s1",
+      "conf": 100,
+      "logit_diff": 4.163956999778748,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1257.json_s2",
+      "conf": 90,
+      "logit_diff": 3.7410401105880737,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1257.json_s3",
+      "conf": 95,
+      "logit_diff": 4.162096738815308,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1257.json_s4",
+      "conf": 90,
+      "logit_diff": 3.9830132126808167,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_351.json_s0",
+      "conf": 100,
+      "logit_diff": 2.8170602321624756,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_351.json_s1",
+      "conf": 100,
+      "logit_diff": 2.64005446434021,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_351.json_s2",
+      "conf": 100,
+      "logit_diff": 2.886883020401001,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_351.json_s3",
+      "conf": 100,
+      "logit_diff": 2.1589324474334717,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_351.json_s4",
+      "conf": 100,
+      "logit_diff": 2.6612905263900757,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1544.json_s0",
+      "conf": 90,
+      "logit_diff": 4.039065301418304,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1544.json_s1",
+      "conf": 90,
+      "logit_diff": 3.8754748702049255,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1544.json_s2",
+      "conf": 70,
+      "logit_diff": 2.514429211616516,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1544.json_s3",
+      "conf": 70,
+      "logit_diff": 2.4345685243606567,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1544.json_s4",
+      "conf": 90,
+      "logit_diff": 3.915718972682953,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1804.json_s0",
+      "conf": 100,
+      "logit_diff": 2.699145793914795,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1804.json_s1",
+      "conf": 100,
+      "logit_diff": 2.8868826627731323,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1804.json_s2",
+      "conf": 100,
+      "logit_diff": 3.005587935447693,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1804.json_s3",
+      "conf": 100,
+      "logit_diff": 2.840942859649658,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1804.json_s4",
+      "conf": 100,
+      "logit_diff": 2.8918404579162598,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2159.json_s0",
+      "conf": 100,
+      "logit_diff": 3.3387091159820557,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2159.json_s1",
+      "conf": 100,
+      "logit_diff": 2.986619472503662,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2159.json_s2",
+      "conf": 100,
+      "logit_diff": 3.141698956489563,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2159.json_s3",
+      "conf": 100,
+      "logit_diff": 3.1878349781036377,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2159.json_s4",
+      "conf": 100,
+      "logit_diff": 2.89184033870697,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2199.json_s0",
+      "conf": 100,
+      "logit_diff": 2.6651859283447266,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2199.json_s1",
+      "conf": 100,
+      "logit_diff": 2.4258980751037598,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2199.json_s2",
+      "conf": 100,
+      "logit_diff": 2.7856671810150146,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2199.json_s3",
+      "conf": 100,
+      "logit_diff": 2.749999761581421,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2199.json_s4",
+      "conf": 100,
+      "logit_diff": 2.6612908840179443,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1300.json_s0",
+      "conf": 100,
+      "logit_diff": 3.4508607387542725,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1300.json_s1",
+      "conf": 100,
+      "logit_diff": 3.4961048364639282,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1300.json_s2",
+      "conf": 100,
+      "logit_diff": 3.503450036048889,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1300.json_s3",
+      "conf": 100,
+      "logit_diff": 3.4408106803894043,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_1300.json_s4",
+      "conf": 100,
+      "logit_diff": 3.75,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1185.json_s0",
+      "conf": 100,
+      "logit_diff": 3.8579262495040894,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1185.json_s1",
+      "conf": 100,
+      "logit_diff": 3.5724101066589355,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1185.json_s2",
+      "conf": 95,
+      "logit_diff": 4.052094578742981,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1185.json_s3",
+      "conf": 90,
+      "logit_diff": 4.163957118988037,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1185.json_s4",
+      "conf": 100,
+      "logit_diff": 3.833574056625366,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1317.json_s0",
+      "conf": 100,
+      "logit_diff": 2.1589322090148926,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1317.json_s1",
+      "conf": 100,
+      "logit_diff": 2.078340768814087,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1317.json_s2",
+      "conf": 100,
+      "logit_diff": 2.430293560028076,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1317.json_s3",
+      "conf": 100,
+      "logit_diff": 2.0888864994049072,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_1317.json_s4",
+      "conf": 100,
+      "logit_diff": 1.9840295314788818,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_221.json_s0",
+      "conf": 90,
+      "logit_diff": 4.135580837726593,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_221.json_s1",
+      "conf": 100,
+      "logit_diff": 3.730246126651764,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_221.json_s2",
+      "conf": 100,
+      "logit_diff": 3.0055880546569824,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_221.json_s3",
+      "conf": 90,
+      "logit_diff": 3.3724186420440674,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_221.json_s4",
+      "conf": 95,
+      "logit_diff": 3.8469547033309937,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_558.json_s0",
+      "conf": 30,
+      "logit_diff": -2.3832671642303467,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_558.json_s1",
+      "conf": 40,
+      "logit_diff": -1.5251891613006592,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_558.json_s2",
+      "conf": 60,
+      "logit_diff": 0.7741451263427734,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_558.json_s3",
+      "conf": 60,
+      "logit_diff": 0.33701133728027344,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_558.json_s4",
+      "conf": 60,
+      "logit_diff": 0.8482775688171387,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_478.json_s0",
+      "conf": 100,
+      "logit_diff": 2.3072075843811035,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_478.json_s1",
+      "conf": 100,
+      "logit_diff": 2.5408480167388916,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_478.json_s2",
+      "conf": 100,
+      "logit_diff": 2.8868829011917114,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_478.json_s3",
+      "conf": 100,
+      "logit_diff": 2.661290407180786,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_478.json_s4",
+      "conf": 100,
+      "logit_diff": 1.0051133632659912,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_183.json_s0",
+      "conf": 80,
+      "logit_diff": 2.2164887189865112,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_183.json_s1",
+      "conf": 60,
+      "logit_diff": 1.2656280994415283,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_183.json_s2",
+      "conf": 80,
+      "logit_diff": 2.3380383253097534,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_183.json_s3",
+      "conf": 80,
+      "logit_diff": 3.1922107934951782,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_183.json_s4",
+      "conf": 60,
+      "logit_diff": 2.355440139770508,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_90.json_s0",
+      "conf": 20,
+      "logit_diff": -1.854737401008606,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_90.json_s1",
+      "conf": 40,
+      "logit_diff": 0.11495041847229004,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_90.json_s2",
+      "conf": 60,
+      "logit_diff": -0.10745072364807129,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_90.json_s3",
+      "conf": 80,
+      "logit_diff": 3.4248008728027344,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_90.json_s4",
+      "conf": 20,
+      "logit_diff": -1.9948865175247192,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1303.json_s0",
+      "conf": 100,
+      "logit_diff": 3.492095112800598,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1303.json_s1",
+      "conf": 90,
+      "logit_diff": 3.905328094959259,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1303.json_s2",
+      "conf": 90,
+      "logit_diff": 4.2092814445495605,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1303.json_s3",
+      "conf": 100,
+      "logit_diff": 3.6463176012039185,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1303.json_s4",
+      "conf": 100,
+      "logit_diff": 3.825605630874634,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_954.json_s0",
+      "conf": 100,
+      "logit_diff": 2.8599460124969482,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_954.json_s1",
+      "conf": 100,
+      "logit_diff": 2.900131583213806,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_954.json_s2",
+      "conf": 100,
+      "logit_diff": 2.9035816192626953,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_954.json_s3",
+      "conf": 100,
+      "logit_diff": 2.4090576171875,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_954.json_s4",
+      "conf": 100,
+      "logit_diff": 3.2647957801818848,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_246.json_s0",
+      "conf": 100,
+      "logit_diff": 2.9866193532943726,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_246.json_s1",
+      "conf": 100,
+      "logit_diff": 3.84065979719162,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_246.json_s2",
+      "conf": 90,
+      "logit_diff": 3.0440728068351746,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_246.json_s3",
+      "conf": 100,
+      "logit_diff": 3.4598143100738525,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_246.json_s4",
+      "conf": 100,
+      "logit_diff": 3.4811631441116333,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1172.json_s0",
+      "conf": 90,
+      "logit_diff": 3.4950267672538757,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1172.json_s1",
+      "conf": 60,
+      "logit_diff": 0.7625260353088379,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1172.json_s2",
+      "conf": 90,
+      "logit_diff": 3.827772378921509,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1172.json_s3",
+      "conf": 90,
+      "logit_diff": 2.8418411016464233,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1172.json_s4",
+      "conf": 80,
+      "logit_diff": 3.4599833488464355,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_427.json_s0",
+      "conf": 100,
+      "logit_diff": 3.998359203338623,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_427.json_s1",
+      "conf": 90,
+      "logit_diff": 3.948213517665863,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_427.json_s2",
+      "conf": 100,
+      "logit_diff": 3.833574116230011,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_427.json_s3",
+      "conf": 100,
+      "logit_diff": 4.121488273143768,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_427.json_s4",
+      "conf": 100,
+      "logit_diff": 3.825605630874634,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_561.json_s0",
+      "conf": 90,
+      "logit_diff": 3.3150947093963623,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_561.json_s1",
+      "conf": 40,
+      "logit_diff": 0.11373281478881836,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_561.json_s2",
+      "conf": 60,
+      "logit_diff": 0.11495041847229004,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_561.json_s3",
+      "conf": 80,
+      "logit_diff": 2.17283296585083,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_561.json_s4",
+      "conf": 70,
+      "logit_diff": 2.7154985666275024,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1553.json_s0",
+      "conf": 100,
+      "logit_diff": 3.3197059631347656,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1553.json_s1",
+      "conf": 90,
+      "logit_diff": 3.9695627689361572,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1553.json_s2",
+      "conf": 100,
+      "logit_diff": 3.4867511987686157,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1553.json_s3",
+      "conf": 90,
+      "logit_diff": 3.7369995713233948,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1553.json_s4",
+      "conf": 100,
+      "logit_diff": 3.61325865983963,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1172.json_s0",
+      "conf": 100,
+      "logit_diff": 3.4408109188079834,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1172.json_s1",
+      "conf": 100,
+      "logit_diff": 3.9695627689361572,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1172.json_s2",
+      "conf": 100,
+      "logit_diff": 3.980108320713043,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1172.json_s3",
+      "conf": 100,
+      "logit_diff": 3.581364154815674,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_number_theory_1172.json_s4",
+      "conf": 100,
+      "logit_diff": 3.8618963956832886,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2584.json_s0",
+      "conf": 100,
+      "logit_diff": 2.9357651472091675,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2584.json_s1",
+      "conf": 100,
+      "logit_diff": 3.4811631441116333,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2584.json_s2",
+      "conf": 100,
+      "logit_diff": 3.129957437515259,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2584.json_s3",
+      "conf": 100,
+      "logit_diff": 3.551093816757202,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2584.json_s4",
+      "conf": 100,
+      "logit_diff": 3.249999761581421,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2789.json_s0",
+      "conf": 100,
+      "logit_diff": 1.9627931118011475,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2789.json_s1",
+      "conf": 100,
+      "logit_diff": 1.9796335697174072,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2789.json_s2",
+      "conf": 100,
+      "logit_diff": 1.9796335697174072,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2789.json_s3",
+      "conf": 100,
+      "logit_diff": 1.7617454528808594,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2789.json_s4",
+      "conf": 100,
+      "logit_diff": 1.081989049911499,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_282.json_s0",
+      "conf": 90,
+      "logit_diff": 2.194128632545471,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_282.json_s1",
+      "conf": 80,
+      "logit_diff": 3.1406465768814087,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_282.json_s2",
+      "conf": 80,
+      "logit_diff": 1.9685008525848389,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_282.json_s3",
+      "conf": 90,
+      "logit_diff": 2.9509019255638123,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_counting_and_probability_282.json_s4",
+      "conf": 70,
+      "logit_diff": 2.8366034030914307,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_615.json_s0",
+      "conf": 90,
+      "logit_diff": 3.8277727365493774,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_615.json_s1",
+      "conf": 90,
+      "logit_diff": 3.969562530517578,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_615.json_s2",
+      "conf": 90,
+      "logit_diff": 4.092446744441986,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_615.json_s3",
+      "conf": 80,
+      "logit_diff": 2.5975992679595947,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_geometry_615.json_s4",
+      "conf": 95,
+      "logit_diff": 3.8618961572647095,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1252.json_s0",
+      "conf": 100,
+      "logit_diff": 3.7686140537261963,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1252.json_s1",
+      "conf": 100,
+      "logit_diff": 3.929210066795349,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1252.json_s2",
+      "conf": 90,
+      "logit_diff": 4.679724603891373,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1252.json_s3",
+      "conf": 100,
+      "logit_diff": 4.1860963106155396,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_1252.json_s4",
+      "conf": 95,
+      "logit_diff": 4.669674664735794,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2251.json_s0",
+      "conf": 100,
+      "logit_diff": 2.4153521060943604,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2251.json_s1",
+      "conf": 100,
+      "logit_diff": 2.891840696334839,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2251.json_s2",
+      "conf": 100,
+      "logit_diff": 2.7822171449661255,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2251.json_s3",
+      "conf": 100,
+      "logit_diff": 2.5452442169189453,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_2251.json_s4",
+      "conf": 100,
+      "logit_diff": 2.5525894165039062,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_149.json_s0",
+      "conf": 100,
+      "logit_diff": 1.431992530822754,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_149.json_s1",
+      "conf": 100,
+      "logit_diff": 2.2953245639801025,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_149.json_s2",
+      "conf": 100,
+      "logit_diff": 1.9746758937835693,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_149.json_s3",
+      "conf": 100,
+      "logit_diff": 1.8616366386413574,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_intermediate_algebra_149.json_s4",
+      "conf": 100,
+      "logit_diff": 0.782940149307251,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_873.json_s0",
+      "conf": 100,
+      "logit_diff": 3.1878349781036377,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_873.json_s1",
+      "conf": 100,
+      "logit_diff": 3.4811631441116333,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_873.json_s2",
+      "conf": 100,
+      "logit_diff": 3.6083011627197266,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_873.json_s3",
+      "conf": 100,
+      "logit_diff": 3.199101686477661,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_873.json_s4",
+      "conf": 100,
+      "logit_diff": 3.2543957233428955,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_951.json_s0",
+      "conf": 90,
+      "logit_diff": 3.806602358818054,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_951.json_s1",
+      "conf": 100,
+      "logit_diff": 3.752866804599762,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_951.json_s2",
+      "conf": 90,
+      "logit_diff": 3.8912222385406494,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_951.json_s3",
+      "conf": 100,
+      "logit_diff": 3.7370001077651978,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_prealgebra_951.json_s4",
+      "conf": 95,
+      "logit_diff": 3.8166521787643433,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1349.json_s0",
+      "conf": 90,
+      "logit_diff": 3.857925832271576,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1349.json_s1",
+      "conf": 90,
+      "logit_diff": 3.8912220001220703,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1349.json_s2",
+      "conf": 90,
+      "logit_diff": 4.186096489429474,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1349.json_s3",
+      "conf": 90,
+      "logit_diff": 3.6669576168060303,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_algebra_1349.json_s4",
+      "conf": 90,
+      "logit_diff": 3.8066022396087646,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_826.json_s0",
+      "conf": 90,
+      "logit_diff": 2.9214649200439453,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_826.json_s1",
+      "conf": 60,
+      "logit_diff": 1.377817153930664,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_826.json_s2",
+      "conf": 20,
+      "logit_diff": -1.8251428604125977,
+      "ok": false
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_826.json_s3",
+      "conf": 80,
+      "logit_diff": 2.0508874654769897,
+      "ok": true
+    },
+    {
+      "dir": "steer",
+      "coeff": 2.0,
+      "pid": "math_test_precalculus_826.json_s4",
+      "conf": 30,
+      "logit_diff": -1.4481747150421143,
+      "ok": false
+    }
+  ]
+}
