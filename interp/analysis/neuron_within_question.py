@@ -38,17 +38,26 @@ def qid(pid: str) -> str:
     return re.sub(r"_s\d+$", "", pid)
 
 
-def load_activations(act_dir: pathlib.Path, layer: int):
+LAYER_ID_KEY = {"post_dtoken": "layer_ids", "post_mlp": "mlp_layer_ids"}
+
+
+def load_activations(act_dir: pathlib.Path, layer: int, key: str = "post_dtoken"):
     """Load per-attempt activations at the confidence decision token.
 
+    key = "post_dtoken": residual stream (capture_qa.py), one value per residual dimension.
+    key = "post_mlp":    MLP neurons (capture_mlp_neurons.py), one value per native neuron.
+    `layer` is a hidden-state index; its row is found through the saved layer-id array,
+    so it works whatever subset of layers was captured.
+
     Returns:
-        acts:  dict[pid] -> 1D array [d_model]
+        acts:  dict[pid] -> 1D array [n_units]
         meta:  dict[pid] -> {"ok": bool, "qid": str}
     """
     meta_path = act_dir / "meta.jsonl"
-    recs = [json.loads(line) for line in meta_path.read_text().splitlines()]
+    recs = [json.loads(line) for line in meta_path.read_text().splitlines() if line.strip()]
 
     acts, meta = {}, {}
+    row = None
     for r in recs:
         pid = r["pid"]
         npz_path = act_dir / f"{pid}.npz"
@@ -58,12 +67,18 @@ def load_activations(act_dir: pathlib.Path, layer: int):
             z = np.load(npz_path)
         except (EOFError, OSError, ValueError):
             continue
-        if "post_dtoken" not in z:
+        if key not in z:
             continue
-        # post_dtoken shape: [n_layers, d_model]
-        vec = z["post_dtoken"][layer].astype(np.float32)
-        acts[pid] = vec
-        meta[pid] = {"ok": r["grade"]["ok"], "qid": qid(pid)}
+        if row is None:
+            ids = list(z[LAYER_ID_KEY[key]]) if LAYER_ID_KEY[key] in z else None
+            if ids is None:
+                row = layer                  # old files without ids: assume all layers saved
+            elif layer in ids:
+                row = ids.index(layer)
+            else:
+                raise SystemExit(f"layer {layer} not captured; available: {ids}")
+        acts[pid] = z[key][row].astype(np.float32)
+        meta[pid] = {"ok": bool(r["grade"]["ok"]), "qid": qid(pid)}
 
     return acts, meta
 
@@ -93,14 +108,19 @@ def within_question_neuron_scores(acts, meta, metric="gap"):
     print(f"Mixed questions: {len(mixed)}, d_model: {d_model}")
 
     if metric == "gap":
-        # Per-neuron within-question gap
+        # Per-neuron within-question gap, in units of the neuron's own within-question spread
+        # (an effect size). Raw gaps would rank neurons by their scale, and MLP neuron scales
+        # differ by orders of magnitude.
         gaps = np.zeros(d_model, dtype=np.float64)
+        resid = []
         for q, pids in mixed.items():
-            ok_vecs = np.stack([acts[pid] for pid, ok in pids if ok])
-            fail_vecs = np.stack([acts[pid] for pid, ok in pids if not ok])
-            gaps += ok_vecs.mean(0) - fail_vecs.mean(0)
+            vecs = np.stack([acts[pid] for pid, _ in pids])
+            oks = np.array([ok for _, ok in pids])
+            gaps += vecs[oks].mean(0) - vecs[~oks].mean(0)
+            resid.append(vecs - vecs.mean(0))
         gaps /= len(mixed)
-        return gaps
+        sd = np.concatenate(resid).std(0) + 1e-6
+        return gaps / sd
 
     elif metric == "auroc":
         # Per-neuron within-question AUROC (mean-centered per question)
@@ -122,33 +142,45 @@ def within_question_neuron_scores(acts, meta, metric="gap"):
         raise ValueError(f"Unknown metric: {metric}")
 
 
-def between_question_neuron_scores(acts, meta):
-    """Score each neuron on between-question discrimination.
+def _corr_cols(X, y):
+    """Pearson correlation of every column of X [n, d] with y [n]; 0 where X is constant."""
+    Xc = X - X.mean(0)
+    yc = y - y.mean()
+    den = np.sqrt((Xc ** 2).sum(0) * (yc ** 2).sum()) + 1e-12
+    return (Xc * yc[:, None]).sum(0) / den
 
-    For each question, compute mean activation across attempts, then
-    correlate with question accuracy rate.
 
-    Returns: array of shape [d_model] with per-neuron correlation.
+def between_question_neuron_scores(acts, meta, min_questions=4):
+    """Score each neuron on question difficulty, with correctness held fixed.
+
+    A plain correlation of question-mean activation with question accuracy also rewards a
+    pure per-attempt neuron: questions with more right attempts have higher means simply
+    because they have more right attempts. So the means are taken within one outcome:
+    the mean over a question's RIGHT attempts is correlated with its accuracy, the same for
+    its WRONG attempts, and the two correlations are averaged (each weighted by its number
+    of questions). A neuron that only tracks "this attempt went wrong" scores about zero;
+    one that tracks "this question is hard" scores high.
+
+    Returns: array of shape [n_units] with the per-neuron correlation.
     """
     by_q = defaultdict(list)
     for pid, m in meta.items():
         by_q[m["qid"]].append((pid, m["ok"]))
 
-    d_model = next(iter(acts.values())).shape[0]
-    q_means = []
-    q_accs = []
-    for q, pids in by_q.items():
-        vecs = np.stack([acts[pid] for pid, _ in pids])
-        q_means.append(vecs.mean(0))
-        q_accs.append(np.mean([ok for _, ok in pids]))
-
-    q_means = np.stack(q_means)  # [n_questions, d_model]
-    q_accs = np.array(q_accs)    # [n_questions]
-
-    # Per-neuron correlation with question accuracy
-    corrs = np.array([np.corrcoef(q_means[:, d], q_accs)[0, 1]
-                      for d in range(d_model)])
-    return corrs
+    parts, weights = [], []
+    for outcome in (True, False):
+        means, accs = [], []
+        for pids in by_q.values():
+            sel = [acts[pid] for pid, ok in pids if ok == outcome]
+            if sel:
+                means.append(np.mean(sel, axis=0))
+                accs.append(np.mean([ok for _, ok in pids]))
+        if len(means) >= min_questions and len(set(accs)) > 1:
+            parts.append(_corr_cols(np.stack(means), np.array(accs, dtype=np.float64)))
+            weights.append(len(means))
+    if not parts:
+        raise ValueError("too few questions to score difficulty")
+    return np.average(np.stack(parts), axis=0, weights=weights)
 
 
 def dry_run():
@@ -160,11 +192,11 @@ def dry_run():
     n_attempts = 5
 
     # Plant signal: neuron 7 tracks within-question correctness,
-    # neuron 15 tracks question difficulty, rest are noise
+    # neuron 15 tracks question difficulty, neuron 20 both, rest are noise
     acts, meta = {}, {}
     for q in range(n_questions):
-        q_difficulty = rng.normal(0, 1)  # between-question signal
-        q_acc = 0.3 + 0.4 * (q % 3 == 0)  # some easy, some hard
+        q_difficulty = rng.normal(0, 1)  # between-question signal (higher = easier)
+        q_acc = 1 / (1 + np.exp(-1.5 * q_difficulty))  # easier questions are solved more often
         for s in range(n_attempts):
             pid = f"q{q}_s{s}"
             ok = rng.random() < q_acc
@@ -206,7 +238,14 @@ def main():
     ap.add_argument("--act-dir", default=None,
                     help="capture directory with meta.jsonl and .npz files")
     ap.add_argument("--layer", type=int, default=28,
-                    help="hidden-state layer index to analyze")
+                    help="hidden-state layer index to analyze (MLP: neurons of block layer-1)")
+    ap.add_argument("--key", choices=tuple(LAYER_ID_KEY), default="post_dtoken",
+                    help="post_dtoken = residual stream (capture_qa.py); "
+                         "post_mlp = MLP neurons (capture_mlp_neurons.py)")
+    ap.add_argument("--max-between", type=float, default=None,
+                    help="|between-question corr| below which a top within-Q unit counts "
+                         "as a per-attempt candidate (default: 2 robust SDs of all units' "
+                         "difficulty scores, i.e. the noise level for this many questions)")
     ap.add_argument("--top", type=int, default=50,
                     help="number of top neurons to report")
     ap.add_argument("--metric", choices=("gap", "auroc"), default="gap",
@@ -225,9 +264,11 @@ def main():
         ap.error("--act-dir is required (or use --dry-run)")
 
     act_dir = pathlib.Path(args.act_dir)
-    print(f"Loading activations from {act_dir}, layer {args.layer}")
-    acts, meta = load_activations(act_dir, args.layer)
+    print(f"Loading {args.key} from {act_dir}, layer {args.layer}")
+    acts, meta = load_activations(act_dir, args.layer, key=args.key)
     print(f"Loaded {len(acts)} attempts")
+    if not acts:
+        raise SystemExit(f"no records with '{args.key}' in {act_dir}")
 
     print(f"\n--- Within-question {args.metric} (top {args.top}) ---")
     within_scores = within_question_neuron_scores(acts, meta, metric=args.metric)
@@ -240,6 +281,22 @@ def main():
     top_between = np.argsort(np.abs(between_scores))[::-1][:args.top]
     for i, idx in enumerate(top_between[:20]):
         print(f"  {i+1}. neuron {idx:>5}  corr = {between_scores[idx]:+.4f}")
+
+    # The candidates: strong within-question effect, weak difficulty tracking. With few
+    # questions the difficulty correlation of a pure-noise unit already spreads widely
+    # (sd ~0.17 at 25 questions), so by default the cutoff is set from that spread:
+    # 2 robust SDs of all units' difficulty scores, i.e. "not distinguishable from noise".
+    if args.max_between is None:
+        b = between_scores[np.isfinite(between_scores)]
+        thr = 2 * 1.4826 * np.median(np.abs(b - np.median(b)))
+    else:
+        thr = args.max_between
+    pure = [i for i in top_within if abs(between_scores[i]) < thr]
+    print(f"\n--- Per-attempt candidates: top within-Q with |between corr| < "
+          f"{thr:.3f} ({len(pure)} of top {args.top}) ---")
+    for i, idx in enumerate(pure[:20]):
+        print(f"  {i+1}. neuron {idx:>5}  {args.metric} = {within_scores[idx]:+.4f}  "
+              f"between = {between_scores[idx]:+.3f}")
 
     # Overlap analysis
     for k in [10, 20, 50]:
@@ -258,6 +315,7 @@ def main():
                  top_within=top_within,
                  top_between=top_between,
                  layer=args.layer,
+                 key=args.key,
                  n_attempts=len(acts))
         print(f"\nSaved to {args.out}")
 

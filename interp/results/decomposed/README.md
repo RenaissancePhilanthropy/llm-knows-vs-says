@@ -31,7 +31,32 @@ MMLU-Pro.
 
 ## Next
 
-1. GPU capture of `post_dtoken` activations for Mistral on MATH, cross-fitted over all
-   150 questions, then `neuron_within_question.py`.
-2. Ablate the top within-question neurons and rerun the confidence turn.
-3. Commitment check against Kumaran (arXiv 2606.29490).
+1. Residual stream: the original cell's activations (`interp/activations/fix_mistral_math`
+   on the GPU box, about 620 MB, not in git) already hold `post_dtoken`, so this needs no
+   new capture:
+
+       python interp/analysis/neuron_within_question.py \
+           --act-dir interp/activations/fix_mistral_math --key post_dtoken --layer 28 \
+           --out interp/results/decomposed/neurons_res_L28.npz
+
+2. MLP neurons, as a separate forward-only run on the same 750 attempts (no generation,
+   same labels; about 32,768 neurons per layer):
+
+       python interp/capture_mlp_neurons.py \
+           --meta interp/results/fix_mistral_math/meta.jsonl \
+           --model mistralai/Mistral-Small-24B-Instruct-2501 --task math --device cuda \
+           --mlp-layers 20,28,36 --out-dir interp/activations/mlp_mistral_math
+       python interp/analysis/neuron_within_question.py \
+           --act-dir interp/activations/mlp_mistral_math --key post_mlp --layer 28 \
+           --out interp/results/decomposed/neurons_mlp_L28.npz
+
+   Smoke-test first with `--limit 5`. Each run loads the 24B model in bf16 (about 48 GB),
+   so two in parallel need two GPUs.
+
+3. Ablate the top per-attempt neurons and rerun the confidence turn.
+4. Commitment check against Kumaran (arXiv 2606.29490).
+
+The neuron scores: the within-question score is the right-minus-wrong gap on the same
+question, divided by the unit's within-question spread. The difficulty score correlates
+question-mean activation with question accuracy separately among right attempts and among
+wrong attempts, so a pure per-attempt unit is not counted as a difficulty unit.
