@@ -80,6 +80,43 @@ def _auroc(scores, y):
     return float(roc_auc_score(y, scores))
 
 
+def fit_direction(X, y, qids, kind="pooled"):
+    """Difference-of-means direction on the fit records. Returns (w_raw, degenerate).
+
+    pooled   mean(X | ok) - mean(X | fail)                  (the original direction)
+    between  question means only: mean over questions with accuracy >= 0.5 minus mean over
+             questions with accuracy < 0.5 (carries difficulty, no within-question variation)
+    within   subtract each question's mean activation first, keep questions that have both
+             right and wrong attempts, then mean(ok) - mean(fail) (difficulty removed)
+    """
+    X = np.asarray(X, np.float32); y = np.asarray(y); qids = np.asarray(qids)
+    if kind == "pooled":
+        if len(set(y.tolist())) < 2:
+            return None, True
+        return X[y == 1].mean(0) - X[y == 0].mean(0), False
+    qs = sorted(set(qids.tolist()))
+    if kind == "between":
+        M = np.stack([X[qids == q].mean(0) for q in qs])
+        acc = np.array([y[qids == q].mean() for q in qs])
+        hi, lo = acc >= 0.5, acc < 0.5
+        if hi.sum() == 0 or lo.sum() == 0:
+            return None, True
+        return M[hi].mean(0) - M[lo].mean(0), False
+    if kind == "within":
+        keep = np.zeros(len(y), bool)
+        Xc = np.zeros_like(X)
+        for q in qs:
+            m = qids == q
+            if 0 < y[m].sum() < m.sum():                   # mixed question
+                keep |= m
+                Xc[m] = X[m] - X[m].mean(0)
+        if keep.sum() < 2:
+            return None, True
+        yk, Xk = y[keep], Xc[keep]
+        return Xk[yk == 1].mean(0) - Xk[yk == 0].mean(0), False
+    raise ValueError(f"unknown direction kind {kind!r}")
+
+
 def _ece(conf01, y, bins=10):
     conf01 = np.asarray(conf01, float); y = np.asarray(y, float)
     edges = np.linspace(0, 1, bins + 1)
@@ -110,6 +147,12 @@ def main() -> None:
     ap.add_argument("--coeffs", default=None,
                     help="add: multiples of the raw diff-of-means (default -16..16); "
                          "amplify: gains (default 0.5,1,2,4)")
+    ap.add_argument("--direction", choices=("pooled", "between", "within"), default="pooled",
+                    help="how the direction is fit on the fit half: pooled (original), between "
+                         "(question means only: difficulty), within (question means subtracted)")
+    ap.add_argument("--swap-halves", action="store_true",
+                    help="fit on the OTHER half of the questions; run once with and once without "
+                         "to score every question with a direction that never saw it (cross-fit)")
     ap.add_argument("--n-eval", type=int, default=100)
     ap.add_argument("--skip-random", action="store_true", help="skip the random-direction control")
     ap.add_argument("--no-think", action="store_true")
@@ -153,7 +196,8 @@ def main() -> None:
         fit = []                                   # nothing to hold back, evaluate on everything
         ev = list(recs)[: args.n_eval]
     else:
-        fit_g = set(groups[: len(groups) // 2])
+        half = len(groups) // 2
+        fit_g = set(groups[half:] if args.swap_halves else groups[:half])
         fit = [r for r in recs if base(r["pid"]) in fit_g]
         ev = [r for r in recs if base(r["pid"]) not in fit_g][: args.n_eval]
 
@@ -177,7 +221,7 @@ def main() -> None:
               f"(evaluating {len(ev)} records from {d.name})")
     else:
         dir_recs = fit
-    X, y = [], []
+    X, y, qid = [], [], []
     for r in dir_recs:
         try:                                       # skip 0-byte resume stubs / corrupt files
             z = np.load(dir_d / f"{r['pid']}.npz")
@@ -186,17 +230,20 @@ def main() -> None:
         if "post_dtoken" in z:
             X.append(z["post_dtoken"][Lacts].astype(np.float32))
             y.append(1 if r["grade"]["ok"] else 0)
+            qid.append(base(r["pid"]))
     degenerate = len(X) < 2 or len(set(y)) < 2
     if X:
         X, y = np.stack(X), np.array(y)
     else:                                          # tiny smoke cells: no post reads in fit half
         dim = np.load(dir_d / f"{dir_recs[0]['pid']}.npz")["prompt_dtoken"].shape[1]
         X, y = np.zeros((1, dim), np.float32), np.array([0])
+    if not degenerate:
+        w_raw, degenerate = fit_direction(X, y, qid, args.direction)
     if degenerate:
         print("WARN: fit half degenerate (empty/single-class) — random direction (pipeline smoke only)")
         w_raw = rng.standard_normal(X.shape[1]).astype(np.float32)
-    else:
-        w_raw = X[y == 1].mean(0) - X[y == 0].mean(0)
+    print(f"direction kind={args.direction} swap_halves={args.swap_halves} "
+          f"fit records={len(qid)} fit questions={len(set(qid))}")
     w_hat = w_raw / (np.linalg.norm(w_raw) + 1e-8)
     r_raw = rng.standard_normal(X.shape[1]).astype(np.float32)
     r_raw *= np.linalg.norm(w_raw) / (np.linalg.norm(r_raw) + 1e-8)
@@ -334,6 +381,7 @@ def main() -> None:
         "model": args.model, "task": args.task, "mode": args.mode, "layer_acts": Lacts,
         "coeffs": coeffs, "n_eval": len(ev), "degenerate_direction": degenerate,
         "direction_from": (args.dir_act_dir or "fit half of " + str(d)),
+        "direction_kind": args.direction, "swap_halves": args.swap_halves,
         "random_control": {"sigma_w": sigma_w, "sigma_r": sigma_r, "rand_scale": rand_scale,
                            "magnitude_matched": True},
         "results": results, "per_record": per_record}, indent=2))
